@@ -1,0 +1,29 @@
+{
+    "name": "ksef-cli",
+    "version": "1.0.0",
+    "description": "CLI for generating KSeF invoice PDFs",
+    "main": "dist/index.js",
+    "bin": "dist/index.js",
+    "scripts": {
+        "build": "tsc",
+        "prepare-lib": "node prepare-lib.js",
+        "bundle": "npm run prepare-lib && npx esbuild src/index.ts --bundle --platform=node --target=node18 --outfile=dist/ksef-cli.js --external:jsdom --external:pdfmake",
+        "make-exe-linux": "npm run bundle && pkg dist/ksef-cli.js --targets node18-linux-x64 --output ksef-pdf-generator-cli --public",
+        "make-exe-win": "npm run bundle && pkg dist/ksef-cli.js --targets node18-win-x64 --output ksef-pdf-generator-cli --public",
+        "make-exe": "npm run make-exe-linux && npm run make-exe-win"
+    },
+    "dependencies": {
+        "jsdom": "^26.0.0",
+        "pdfmake": "^0.2.20",
+        "yargs": "^17.7.2"
+    },
+    "devDependencies": {
+        "@types/jsdom": "^21.1.7",
+        "@types/node": "^22.10.1",
+        "@types/yargs": "^17.0.33",
+        "esbuild": "^0.27.1",
+        "pkg": "^5.8.1",
+        "tsx": "^4.19.2",
+        "typescript": "^5.7.2"
+    }
+}
