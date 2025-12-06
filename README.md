@@ -9,9 +9,9 @@ A standalone command-line interface (CLI) tool for generating PDF invoices from 
 
 ## Installation
 
-1.  Navigate to the `ksef-cli` directory:
+1.  Navigate to the `ksef` directory:
     ```bash
-    cd ksef-cli
+    cd ksef
     ```
 
 2. Clone the official `ksef-pdf-generator` repository:
@@ -22,6 +22,9 @@ A standalone command-line interface (CLI) tool for generating PDF invoices from 
 3.  Install dependencies:
     ```bash
     npm install
+    cd ksef-pdf-generator
+    npm install
+    cd ..
     ```
 
 ## Building
@@ -29,7 +32,7 @@ A standalone command-line interface (CLI) tool for generating PDF invoices from 
 To create the standalone executables, run:
 
 ```bash
-cd ksef-cli
+cd ksef
 npm run make-exe
 ```
 
